@@ -1,0 +1,37 @@
+*{
+  margin:0px;
+  background-color: hsl(0, 0%, 93%);
+  box-sizing: border-box;
+}
+
+.filter-buttons{
+  display:flex;
+  justify-content: space-between;
+  width: 88%;
+  margin-bottom: 1%;
+  align-items: center;
+}
+
+.btn {
+  display:flex;
+  gap: 15px
+}
+
+.ftr-btn {
+  border-radius: 20px;
+  width: 80px;
+  height: 45px;
+  padding-bottom: 20px;
+  display: flex;
+  align-items: center;    /* vertically center */
+  justify-content: center; /* horizontally center */
+  text-align: center; 
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  background-color: hsl(200, 60%, 99%);
+  margin-bottom: 2%;
+  border: 1px;
+}
