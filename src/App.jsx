@@ -42,45 +42,55 @@ function App() {
   const counts = getCounts();
 
   return (
-    <main>
-      <header>
-        <img src="/assets/images/logo.svg" alt="Logo" />
-        <img src="/assets/images/settings.svg" alt="Settings" width="30px" />
-      </header>
-      <section className="filter-buttons">
-        <h3>Extensions List</h3>
-        <div className="btn">
-          <button 
-            type="button" 
-            className={`ftr-btn ${activeTab === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveTab('all')}
-          >
-            All ({counts.all})
-          </button>
-          <button 
-            type="button" 
-            className={`ftr-btn ${activeTab === 'active' ? 'active' : ''}`}
-            onClick={() => setActiveTab('active')}
-          >
-            Active ({counts.active})
-          </button>
-          <button 
-            type="button" 
-            className={`ftr-btn ${activeTab === 'inactive' ? 'active' : ''}`}
-            onClick={() => setActiveTab('inactive')}
-          >
-            Inactive ({counts.inactive})
-          </button>
+    <main className="main-container">
+      <header className="header">
+        <div className="header-content">
+          <div className="header-top">
+            <img src="/assets/images/logo.svg" alt="Logo" className="logo" />
+            <img src="/assets/images/settings.svg" alt="Settings" className="settings-icon" />
+          </div>
+          <div className="header-bottom">
+            <h3 className="extensions-title">Extensions List</h3>
+            <div className="filter-buttons">
+              <button 
+                type="button" 
+                className={`filter-btn ${activeTab === 'all' ? 'active' : ''}`}
+                onClick={() => setActiveTab('all')}
+              >
+                <span className="btn-text">All</span>
+                <span className="btn-count">({counts.all})</span>
+              </button>
+              <button 
+                type="button" 
+                className={`filter-btn ${activeTab === 'active' ? 'active' : ''}`}
+                onClick={() => setActiveTab('active')}
+              >
+                <span className="btn-text">Active</span>
+                <span className="btn-count">({counts.active})</span>
+              </button>
+              <button 
+                type="button" 
+                className={`filter-btn ${activeTab === 'inactive' ? 'active' : ''}`}
+                onClick={() => setActiveTab('inactive')}
+              >
+                <span className="btn-text">Inactive</span>
+                <span className="btn-count">({counts.inactive})</span>
+              </button>
+            </div>
+          </div>
         </div>
-      </section>
-      <section>
-        <ExtensionCard 
-          activeTab={activeTab} 
-          extensions={extensions}
-          onRemove={handleRemove}
-          onToggle={handleToggle}
-        />
-      </section>
+      </header>
+      
+      <div className="content-wrapper">
+        <section className="extensions-section">
+          <ExtensionCard 
+            activeTab={activeTab} 
+            extensions={extensions}
+            onRemove={handleRemove}
+            onToggle={handleToggle}
+          />
+        </section>
+      </div>
     </main>
   );
 }

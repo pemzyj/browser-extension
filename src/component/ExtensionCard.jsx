@@ -32,37 +32,42 @@ function ExtensionCard({ activeTab, extensions, onRemove, onToggle }) {
         <div className="container">
             {filteredData.map((data) => (
                 <div key={data.id} className="card">
-                    <div className="text-container">
-                        <img 
-                            src={data.logo.replace('./', '/')} 
-                            alt={`${data.name} logo`} 
-                            className="image"
-                        />
-                        <div className="text-content">
-                            <p><b>{data.name}</b></p>
-                            <p className="description">{data.description}</p>
-                            <span className={`status ${data.isActive ? 'active' : 'inactive'}`}>
-                                {data.isActive ? 'Active' : 'Inactive'}
-                            </span>
+                    <div className="card-header">
+                        <div className="extension-info">
+                            <img 
+                                src={data.logo.replace('./', '/')} 
+                                alt={`${data.name} logo`} 
+                                className="extension-icon"
+                            />
+                            <div className="extension-details">
+                                <h4 className="extension-name">{data.name}</h4>
+                                <p className="extension-description">{data.description}</p>
+                                <span className={`status-badge ${data.isActive ? 'active' : 'inactive'}`}>
+                                    <span className="status-dot"></span>
+                                    {data.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="filter-btn">
+                    <div className="card-actions">
                         <button 
-                            className="btn remove-btn" 
+                            className="action-btn remove-btn" 
                             type="button"
                             onClick={() => handleRemoveClick(data.id, data.name)}
                             title="Remove this extension"
                         >
-                            Remove
+                            <span className="btn-icon">🗑️</span>
+                            <span className="btn-text">Remove</span>
                         </button>
                         <button 
-                            className={`toggle-btn ${data.isActive ? 'active' : 'inactive'}`}
+                            className={`action-btn toggle-btn ${data.isActive ? 'active' : 'inactive'}`}
                             type="button"
                             onClick={() => handleToggleClick(data.id)}
-                            title={`${data.isActive ? 'Disable' : 'Enable'} this extension`} // The title attribute creates a tooltip that shows when users hover over the button:
+                            title={`${data.isActive ? 'Disable' : 'Enable'} this extension`}
                         >
-                            {data.isActive ? 'Disable' : 'Enable'}
+                            <span className="btn-icon">{data.isActive ? '⏸️' : '▶️'}</span>
+                            <span className="btn-text">{data.isActive ? 'Disable' : 'Enable'}</span>
                         </button>
                     </div>
                 </div>
@@ -71,9 +76,10 @@ function ExtensionCard({ activeTab, extensions, onRemove, onToggle }) {
             {/* Show message when no extensions found */}
             {filteredData.length === 0 && (
                 <div className="no-extensions">
-                    <p>No {activeTab} extensions found.</p>
+                    <div className="empty-state-icon">📦</div>
+                    <h3 className="empty-state-title">No {activeTab} extensions found</h3>
                     {activeTab !== 'all' && (
-                        <p className="suggestion">
+                        <p className="empty-state-suggestion">
                             Try switching to "All" to see all extensions.
                         </p>
                     )}
